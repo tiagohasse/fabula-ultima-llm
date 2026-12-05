@@ -1,0 +1,12 @@
+{
+  "name": "oraculo-fabula-ultima",
+  "version": "1.0.0",
+  "description": "Oráculo de Regras / Juiz de Mesa para Fabula Ultima em Node.js puro com triagem JSON validada, Mini-RAG local, memória de sessão e controle de tokens",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oráculo de Fabula Ultima - Juiz de Mesa</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno">
+      <div class="identidade">
+        <span class="emblema" aria-hidden="true">✦</span>
+        <div>
+          <h1>Oráculo de Fabula Ultima</h1>
+          <p class="subtitulo">Juiz de Mesa - Base local de regras</p>
+        </div>
+      </div>
+
+      <div class="controles-topo">
+        <div class="pill-status" id="status-base">Carregando base de regras...</div>
+        <div class="medidor-tokens" id="medidor-tokens" aria-live="polite">
+          <span>Sessão:</span>
+          <strong id="tokens-sessao">0</strong>
+          <span class="separador">/</span>
+          <span id="tokens-limite">20.000</span>
+          <span>tokens</span>
+        </div>
+        <button type="button" id="btn-limpar" class="btn-secundario">Nova Mesa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="exemplos" aria-label="Exemplos de consultas rápidas">
+      <span class="exemplos-rotulo">Exemplos rápidos:</span>
+      <div class="chips" id="chips-exemplos">
+        <button type="button" class="chip" data-pergunta="O que acontece se eu for Vulnerável e Resistente ao mesmo tipo de dano?">
+          Vulnerável + Resistente
+        </button>
+        <button type="button" class="chip" data-pergunta="Estar Atordoado (Dazed) e Enfurecido (Enraged) acumula na penalidade de Astúcia?">
+          Acúmulo de Status
+        </button>
+        <button type="button" class="chip" data-pergunta="O que acontece quando um personagem jogador chega a 0 HP?">
+          Regra de 0 HP
+        </button>
+        <button type="button" class="chip" data-pergunta="Como funciona o dano no Combate com Duas Armas (Two-Weapon Fighting)?">
+          Duas Armas (HR = 0)
+        </button>
+        <button type="button" class="chip" data-pergunta="Quero criar um personagem Mago Prodígio capaz de vários tipos de magia. Como faço isso pelas regras?">
+          Criar Personagem (Mago)
+        </button>
+        <button type="button" class="chip chip-teste" data-pergunta="Posso fazer um Ataque de Oportunidade rolando 1d20 contra a Classe de Armadura?">
+          Fora do sistema (D&amp;D)
+        </button>
+      </div>
+    </section>
+
+    <section class="area-chat" aria-label="Conversa com o Oráculo">
+      <div id="conversa" class="conversa" aria-live="polite">
+        <article class="msg ia boas-vindas">
+          <p><strong>Bem-vindo!</strong> Descreva a situação da mesa ou pergunte qualquer regra de <strong>Fabula Ultima</strong> (em português ou usando os termos em inglês do livro).</p>
+          <p class="texto-suave">Cada pergunta busca os trechos relevantes nos arquivos locais de regras e mostra as fontes usadas na resposta.</p>
+        </article>
+      </div>
+    </section>
+
+    <form id="form-consulta" class="composer" novalidate>
+      <div class="campo-grupo">
+        <div class="campo-cabecalho">
+          <label for="texto" class="rotulo-campo">Sua dúvida de regra</label>
+          <span id="dica-input" class="dica-campo">Enter envia | Shift+Enter quebra linha | <span id="contador-chars">0</span>/900</span>
+        </div>
+        <div class="campo-linha">
+          <textarea
+            id="texto"
+            name="texto"
+            rows="2"
+            maxlength="900"
+            aria-describedby="dica-input"
+            placeholder="Ex.: Se eu já estiver Envenenado e sofrer Envenenado de novo, acumula?"
+            required
+          ></textarea>
+          <button type="submit" id="enviar" class="btn-primario">Consultar</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
